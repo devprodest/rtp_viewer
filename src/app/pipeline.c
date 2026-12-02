@@ -125,7 +125,7 @@ static void * worker_thread(void * arg)
             // буфер сокета), но на экран не попадают — застывает последний кадр.
             // Так же делают видеоплееры: при Play увидишь текущий момент потока,
             // а не отставание.
-            if (!paused)
+            if (!paused || step_this_iter)
             {
                 pthread_mutex_lock(&g_frame_mutex);
                 memcpy(g_render_buffer, g_worker_buffer, g_frame_bytes);
