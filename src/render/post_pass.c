@@ -25,6 +25,7 @@ static GLint g_uniform_level_max   = -1;
 static fimage_size_s g_texel = {};
 static int g_bpp             = 3;
 static int g_eff_bits        = 8;
+static bool g_is_ycbcr       = false;
 
 static bool g_saturation_enabled  = false;
 static bool g_gradient_enabled    = false;
@@ -82,10 +83,11 @@ void post_pass_cleanup(void)
     }
 }
 
-void post_pass_set_format(int bytes_per_pixel, int effective_bits)
+void post_pass_set_format(int bytes_per_pixel, int effective_bits, bool is_ycbcr)
 {
     g_bpp      = bytes_per_pixel;
     g_eff_bits = effective_bits;
+    g_is_ycbcr = is_ycbcr;
 }
 
 void post_pass_set_texel_size(fimage_size_s size)
@@ -199,6 +201,14 @@ static void update_levels_from_stats(void)
         {
             lmin[ 1 ] = lmin[ 2 ] = lmin[ 0 ];
             lmax[ 1 ] = lmax[ 2 ] = lmax[ 0 ];
+        }
+        else if (g_is_ycbcr)
+        {
+            // YCbCr: растягиваем только Y (канал 0), Cb/Cr оставляем как есть.
+            lmin[ 1 ] = 0.0f;
+            lmax[ 1 ] = 1.0f;
+            lmin[ 2 ] = 0.0f;
+            lmax[ 2 ] = 1.0f;
         }
     }
 

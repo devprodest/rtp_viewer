@@ -154,7 +154,7 @@ bool renderer_init(image_size_s win, const char * format_name, int effective_bit
         return false;
     }
 
-    post_pass_set_format(g_format.bytes_per_pixel, effective_bits);
+    post_pass_set_format(g_format.bytes_per_pixel, effective_bits, g_format.is_ycbcr);
     post_pass_set_texel_size((fimage_size_s) {1.0f / (float)g_win.x, 1.0f / (float)g_win.y});
 
     flicker_init();

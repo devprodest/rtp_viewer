@@ -8,7 +8,7 @@
 bool post_pass_init(GLuint quad_vao);
 void post_pass_cleanup(void);
 
-void post_pass_set_format(int bytes_per_pixel, int effective_bits);
+void post_pass_set_format(int bytes_per_pixel, int effective_bits, bool is_ycbcr);
 void post_pass_set_texel_size(fimage_size_s size);
 
 // --- Состояние ---
