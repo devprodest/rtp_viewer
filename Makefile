@@ -51,6 +51,7 @@ SRCS += $(SRC_DIR)/render/ui/selection_view.c
 SRCS += $(SRC_DIR)/render/ui/histogram_view.c
 SRCS += $(SRC_DIR)/render/ui/vectorscope_view.c
 SRCS += $(SRC_DIR)/render/ui/window_title.c
+SRCS += $(SRC_DIR)/render/ui/grid_view.c
 SRCS += $(SRC_DIR)/render/ui/context_menu.c
 SRCS += $(SRC_DIR)/render/ui/progress_bar.c
 SRCS += $(SRC_DIR)/render/ui/svg_icons.c

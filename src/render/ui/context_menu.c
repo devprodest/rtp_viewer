@@ -9,7 +9,7 @@
 //-------------------------------------------------- Панель -----------------------------------------------------------
 
 /// Количество колонок в сетке кнопок.
-#define PANEL_COLS     6
+#define PANEL_COLS     7
 /// Сторона одной ячейки (кнопки) в логических пикселях (до dpi-скейла).
 #define CELL_SIZE      64
 /// Размер иконки внутри ячейки в пикселях.
@@ -36,13 +36,15 @@ static const commands_e g_menu_order[] = {
     CMD_HISTOGRAM_TOGGLE,
     CMD_HISTOGRAM_SCALE_TOGGLE,
     CMD_STATS_TOGGLE,
-
     CMD_LINE_PROFILE_TOGGLE,
+
     CMD_VECTORSCOPE_TOGGLE,
     CMD_FLICKER_TOGGLE,
     CMD_DEFECT_VIEW_TOGGLE,
     CMD_DIFF_SET_REFERENCE,
     CMD_DIFF_TOGGLE,
+    CMD_GRID_TOGGLE,
+    CMD_GRID_STEP_CYCLE,
 
     CMD_PLAY_STEP_BACKWARD,
     CMD_PLAY_PAUSE_TOGGLE,
@@ -50,12 +52,14 @@ static const commands_e g_menu_order[] = {
     CMD_RECORD_TOGGLE,
     CMD_RECORD_SCREENSHOT,
     CMD_OPEN_OUTPUT_DIR,
+    CMD_GAP,
 
     CMD_AUTO_LEVELS_TOGGLE,
     CMD_SMOOTHING_TOGGLE,
     CMD_ZOOM_RESET,
     CMD_FULLSCREEN_TOGGLE,
     CMD_RESET_ALL,
+    CMD_GAP,
     CMD_SHOW_HELP,
 
 };

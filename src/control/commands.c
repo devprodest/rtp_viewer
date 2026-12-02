@@ -8,6 +8,7 @@
 #include "render/ui/defect_view.h"
 #include "render/ui/diff_view.h"
 #include "render/ui/flicker_view.h"
+#include "render/ui/grid_view.h"
 #include "render/ui/histogram_view.h"
 #include "render/ui/line_profile_view.h"
 #include "render/ui/pixel_probe.h"
@@ -28,6 +29,8 @@ static const command_info_s g_commands[] = {
     //                              label           hotkey    key              mods              type             group
     [CMD_SMOOTHING_TOGGLE]       = {"Smoothing",    "1",      GLFW_KEY_1,      0,                CMD_TYPE_TOGGLE, MENU_GRP_DISPLAY  },
     [CMD_AUTO_LEVELS_TOGGLE]     = {"Auto-levels",  "2",      GLFW_KEY_2,      0,                CMD_TYPE_TOGGLE, MENU_GRP_DISPLAY  },
+    [CMD_GRID_TOGGLE]            = {"Grid",         "G",      GLFW_KEY_G,      0,                CMD_TYPE_TOGGLE, MENU_GRP_DISPLAY  },
+    [CMD_GRID_STEP_CYCLE]        = {"Grid Step",    "Ctrl+G", GLFW_KEY_G,      GLFW_MOD_CONTROL, CMD_TYPE_ACTION, MENU_GRP_DISPLAY  },
     [CMD_GRADIENT_TOGGLE]        = {"Sobel Mask",   "F",      GLFW_KEY_F,      0,                CMD_TYPE_TOGGLE, MENU_GRP_ANALYSIS },
     [CMD_INSPECTOR_TOGGLE]       = {"Inspector",    "I",      GLFW_KEY_I,      0,                CMD_TYPE_TOGGLE, MENU_GRP_ANALYSIS },
     [CMD_SATURATION_TOGGLE]      = {"Saturation",   "E",      GLFW_KEY_E,      0,                CMD_TYPE_TOGGLE, MENU_GRP_ANALYSIS },
@@ -93,6 +96,9 @@ void cmd_execute(commands_e cmd)
         case CMD_LINE_PROFILE_TOGGLE: line_profile_view_toggle(); break;
         case CMD_DEFECT_VIEW_TOGGLE: defect_view_toggle(); break;
 
+        case CMD_GRID_TOGGLE: grid_view_toggle(); break;
+        case CMD_GRID_STEP_CYCLE: grid_view_cycle_step(); break;
+
         case CMD_DIFF_SET_REFERENCE: diff_view_set_reference(); break;
         case CMD_DIFF_TOGGLE: diff_view_toggle(); break;
         case CMD_DIFF_GAIN_UP: diff_view_gain_up(); break;
@@ -123,6 +129,7 @@ void cmd_execute(commands_e cmd)
             pixel_probe_disable();
             analytics_disable_stats();
             diff_view_disable();
+            grid_view_disable();
 
             renderer_clear_selection();
             window_set_normal();
@@ -156,6 +163,7 @@ bool cmd_is_active(commands_e cmd)
         case CMD_RECORD_TOGGLE: return saver_recording_is_run();
         case CMD_PLAY_PAUSE_TOGGLE: return app_is_paused();
         case CMD_DEFECT_VIEW_TOGGLE: return defect_view_is_enabled();
+        case CMD_GRID_TOGGLE: return grid_view_is_enabled();
         default: return false;
     }
 }

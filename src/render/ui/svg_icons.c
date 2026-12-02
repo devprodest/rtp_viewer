@@ -111,6 +111,12 @@ static const char svg_flicker[] = {
 static const char svg_open_folder[] = {
 #embed "../../res/icons/open_folder.svg" suffix(, 0)
 };
+static const char svg_grid[] = {
+#embed "../../res/icons/grid.svg" suffix(, 0)
+};
+static const char svg_grid_step[] = {
+#embed "../../res/icons/grid_step.svg" suffix(, 0)
+};
 
 //------------------------------------------------------- Таблица -----------------------------------------------------
 
@@ -148,6 +154,8 @@ static const icon_entry_t g_icon_table[] = {
     {CMD_RESET_ALL,              svg_reset_all     },
     {CMD_ZOOM_RESET,             svg_reset_zoom    },
     {CMD_FULLSCREEN_TOGGLE,      svg_fullscreen    },
+    {CMD_GRID_TOGGLE,            svg_grid          },
+    {CMD_GRID_STEP_CYCLE,        svg_grid_step     },
 };
 
 #define ICON_COUNT ((int)(sizeof(g_icon_table) / sizeof(g_icon_table[ 0 ])))

@@ -19,6 +19,7 @@
 #include "ui/defect_view.h"
 #include "ui/diff_view.h"
 #include "ui/flicker_view.h"
+#include "ui/grid_view.h"
 #include "ui/histogram_view.h"
 #include "ui/line_profile_view.h"
 #include "ui/panel.h"
@@ -188,6 +189,7 @@ bool renderer_init(image_size_s win, const char * format_name, int effective_bit
     }
 
     diff_view_init();
+    grid_view_init();
 
     screenshot_init();
     screenshot_size_set(win.x, win.y);
@@ -329,6 +331,7 @@ void renderer_draw(void)
 
     // Overlay
     overlay_begin(win);
+    grid_view_draw(win, g_dpi_scale);
     panel_draw_chrome(win, g_dpi_scale);
     selection_view_draw(&g_selection, viewport_get_point(), viewport_get_size(), g_win);
     pixel_probe_draw(win, g_dpi_scale);
